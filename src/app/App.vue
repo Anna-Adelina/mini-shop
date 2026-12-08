@@ -1,4 +1,6 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { AppToast } from '@/shared/ui'
+</script>
 
 <template>
   <nav class="container py-3 d-flex gap-3">
@@ -7,4 +9,5 @@
     <RouterLink to="/cart">Кошик</RouterLink>
   </nav>
   <RouterView />
+  <AppToast />
 </template>
