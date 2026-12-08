@@ -19,8 +19,12 @@ const emit = defineEmits<{
         class="rounded object-fit-contain"
       />
       <div class="flex-grow-1">
-        <h2 class="h6 mb-1">{{ item.title }}</h2>
-        <p class="mb-0">{{ item.price.toFixed(2) }} $ за одиницю</p>
+        <h2 class="h6 mb-1">
+          {{ item.title }}
+        </h2>
+        <p class="mb-0">
+          {{ item.price.toFixed(2) }} $ за одиницю
+        </p>
       </div>
       <label class="d-flex align-items-center gap-2">
         <span>Кількість</span>
