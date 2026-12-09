@@ -1,1 +1,12 @@
-export {}
+export type {
+  CreateProductInput,
+  Product,
+  ProductList,
+  ProductListParams,
+  ProductSortField,
+  Review,
+  SortOrder,
+} from './model/types'
+export { productRepository } from './api/productRepository'
+export { useProductDetails } from './model/useProductDetails'
+export { default as ProductCard } from './ui/ProductCard.vue'
