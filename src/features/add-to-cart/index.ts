@@ -1,1 +1,1 @@
-export {}
+export { default as AddToCartButton } from './ui/AddToCartButton.vue'
