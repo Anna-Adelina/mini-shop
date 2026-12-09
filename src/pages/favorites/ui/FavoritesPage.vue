@@ -1,10 +1,33 @@
 <script setup lang="ts">
+import { computed, ref, watch } from "vue";
 import { ProductCard } from "@/entities/product";
 import { ToggleFavoriteButton } from "@/features/toggle-favorite";
 import { StateView } from "@/shared/ui";
 import { useFavoriteProducts } from "../model/useFavoriteProducts";
 
 const { products, error, state, reload } = useFavoriteProducts();
+
+const showEmpty = ref(false);
+
+const viewState = computed(() =>
+  state.value === "empty" ? "success" : state.value,
+);
+
+watch(
+  () => products.value.length,
+  (length) => {
+    if (length > 0) {
+      showEmpty.value = false;
+    }
+  },
+  { immediate: true },
+);
+
+function handleAfterLeave() {
+  if (products.value.length === 0) {
+    showEmpty.value = true;
+  }
+}
 </script>
 
 <template>
@@ -15,12 +38,17 @@ const { products, error, state, reload } = useFavoriteProducts();
     </div>
 
     <StateView
-      :state="state"
+      :state="viewState"
       :error-message="error ?? undefined"
       empty-message="У вас поки немає обраних товарів"
       @retry="reload"
     >
-      <TransitionGroup name="favorite-list" tag="div" class="row g-4">
+      <TransitionGroup
+        name="favorite-list"
+        tag="div"
+        class="row g-4"
+        @after-leave="handleAfterLeave"
+      >
         <div
           v-for="product in products"
           :key="product.id"
@@ -33,6 +61,9 @@ const { products, error, state, reload } = useFavoriteProducts();
           </ProductCard>
         </div>
       </TransitionGroup>
+      <p v-if="showEmpty" class="text-center text-muted py-5">
+        У вас поки немає обраних товарів
+      </p>
     </StateView>
   </main>
 </template>
