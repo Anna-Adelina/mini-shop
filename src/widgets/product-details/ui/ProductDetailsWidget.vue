@@ -4,6 +4,7 @@ import { useProductDetails } from "@/entities/product";
 import { ToggleFavoriteButton } from "@/features/toggle-favorite";
 import { StateView } from "@/shared/ui";
 import RatingStars from "./RatingStars.vue";
+import { AddToCartButton } from "@/features/add-to-cart";
 
 const props = defineProps<{
   productId: number;
@@ -131,8 +132,7 @@ const sortedReviews = computed(() => {
 
             <div class="product-details__actions d-flex flex-wrap gap-2">
               <ToggleFavoriteButton :product-id="product.id" />
-
-              <slot name="cart-action" :product="product" />
+              <AddToCartButton :product="product" />
             </div>
           </div>
         </div>
