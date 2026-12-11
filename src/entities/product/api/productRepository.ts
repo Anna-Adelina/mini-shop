@@ -1,4 +1,5 @@
 import { http } from '@/shared/api'
+import { PRODUCTS_PER_PAGE } from '../model/constants'
 import type {
   CreateProductInput,
   Product,
@@ -8,14 +9,12 @@ import type {
 import type { ProductDto, ProductListDto } from './productDto'
 import { mapProduct, mapProductList } from './productMapper'
 
-const DEFAULT_LIMIT = 12
-
 export const productRepository = {
   async getList(
     params: ProductListParams = {},
     signal?: AbortSignal,
   ): Promise<ProductList> {
-    const { q, category, sortBy, order, page = 1, limit = DEFAULT_LIMIT } = params
+    const { q, category, sortBy, order, page = 1, limit = PRODUCTS_PER_PAGE } = params
 
     const path = q
       ? '/products/search'
