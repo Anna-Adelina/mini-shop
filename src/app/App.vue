@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import { AppToast } from '@/shared/ui'
+import { AppHeader } from '@/widgets/header'
 </script>
 
 <template>
-  <nav class="container py-3 d-flex gap-3">
-    <RouterLink to="/">Каталог</RouterLink>
-    <RouterLink to="/favorites">Обране</RouterLink>
-    <RouterLink to="/cart">Кошик</RouterLink>
-  </nav>
+  <AppHeader />
   <RouterView />
   <AppToast />
 </template>
