@@ -9,6 +9,11 @@ export const router = createRouter({
       component: () => import('@/pages/catalog').then((m) => m.CatalogPage),
     },
     {
+      path: '/products/new',
+      name: 'add-product',
+      component: () => import('@/pages/add-product').then((m) => m.AddProductPage),
+    },
+    {
       path: '/products/:id',
       name: 'product-details',
       component: () =>
