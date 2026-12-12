@@ -92,6 +92,8 @@ onBeforeRouteLeave(() => {
           label="Ціна ($)"
           type="number"
           placeholder="0.00"
+          min="0.01"
+          step="any"
           :error="errors.price ?? ''"
         />
         <div class="mb-3">
