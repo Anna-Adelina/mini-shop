@@ -21,7 +21,7 @@ function formatPrice(value: number): string {
     <RouterLink :to="{ name: 'product-details', params: { id: product.id } }">
       <img
         class="product-card__image card-img-top"
-        :src="product.thumbnail"
+        :src="product.thumbnail || '/product-placeholder.svg'"
         :alt="product.title"
         loading="lazy"
       >

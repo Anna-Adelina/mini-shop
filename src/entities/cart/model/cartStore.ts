@@ -14,14 +14,15 @@ export const useCartStore = defineStore(
     )
 
     function add(item: CartItem) {
+      const quantity = Math.max(1, Math.floor(item.quantity) || 1)
       const existingItem = items.value.find(
         (cartItem) => cartItem.productId === item.productId,
       )
       if (existingItem) {
-        existingItem.quantity += item.quantity
+        existingItem.quantity += quantity
         return
       }
-      items.value.push({ ...item, quantity: Math.max(1, item.quantity) })
+      items.value.push({ ...item, quantity })
     }
 
     function remove(id: number) {
