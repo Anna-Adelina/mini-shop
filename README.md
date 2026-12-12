@@ -62,6 +62,7 @@ src/
 ## Реалізовані розширення
 
 - Lazy routes (`() => import(...)`)
-- Валідація форм: VeeValidate + Zod (оформлення замовлення)
+- Валідація форм: VeeValidate + Zod (оформлення замовлення та додавання товару)
 - Темна тема з persistence
-- Анімації `<TransitionGroup>`: видалення з обраного та toast-повідомлення
+- Анімації `<TransitionGroup>`: видалення з обраного (`src/pages/favorites/ui/FavoritesPage.vue`) та toast-повідомлення (`src/shared/ui/AppToast.vue`)
+- Navigation guard: підтвердження виходу з незбереженою формою додавання товару (`src/pages/add-product/ui/AddProductPage.vue`)
