@@ -5,8 +5,8 @@ import { SortSelect } from '@/features/sort-products'
 import { BasePagination } from '@/shared/ui'
 import { ProductList } from '@/widgets/product-list'
 import { useCatalogQuery } from '../model/useCatalogQuery'
-
-const { q, sort, page, listParams } = useCatalogQuery()
+import { CategoryFilter } from '@/features/filter-by-category'
+const { q, category, sort, page, listParams } = useCatalogQuery()
 const { products, state, error, totalPages, reload } = useProducts(listParams)
 </script>
 
@@ -15,10 +15,13 @@ const { products, state, error, totalPages, reload } = useProducts(listParams)
     <h1 class="h3 mb-3">Каталог</h1>
 
     <div class="row">
-      <div class="col-md-6">
+      <div class="col-md-4">
         <SearchInput v-model="q" />
       </div>
-      <div class="col-md-6">
+      <div class="col-md-4">
+        <CategoryFilter v-model="category" />
+      </div>
+      <div class="col-md-4">
         <SortSelect v-model="sort" />
       </div>
     </div>
