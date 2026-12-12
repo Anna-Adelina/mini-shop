@@ -18,6 +18,9 @@ const favorites = useFavoritesStore()
       </RouterLink>
 
       <RouterLink class="app-header__link text-reset" to="/">Каталог</RouterLink>
+      <RouterLink class="app-header__link text-reset" to="/products/new">
+        Додати товар
+      </RouterLink>
 
       <div class="ms-auto d-flex align-items-center gap-3">
         <RouterLink
