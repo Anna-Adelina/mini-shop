@@ -19,7 +19,7 @@ const selectedImage = ref("");
 watch(
   product,
   (value) => {
-    selectedImage.value = value?.images[0] ?? value?.thumbnail ?? "";
+    selectedImage.value = value?.images[0] ?? value?.thumbnail ?? (value ? "/product-placeholder.svg" : "");
   },
   { immediate: true },
 );

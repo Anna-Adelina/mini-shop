@@ -12,7 +12,7 @@ const emit = defineEmits<{
   <article class="card mb-3">
     <div class="card-body d-flex flex-wrap align-items-center gap-3">
       <img
-        :src="item.thumbnail"
+        :src="item.thumbnail || '/product-placeholder.svg'"
         :alt="item.title"
         width="80"
         height="80"
