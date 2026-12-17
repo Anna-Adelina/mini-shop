@@ -20,7 +20,14 @@ export const productRepository = {
     params: ProductListParams = {},
     signal?: AbortSignal,
   ): Promise<ProductList> {
-    const { q, category, sortBy, order, page = 1, limit = PRODUCTS_PER_PAGE } = params
+    const {
+      q,
+      category,
+      sortBy,
+      order,
+      page = 1,
+      limit = PRODUCTS_PER_PAGE,
+    } = params
 
     const path = q
       ? '/products/search'
@@ -28,15 +35,11 @@ export const productRepository = {
         ? `/products/category/${encodeURIComponent(category)}`
         : '/products'
 
-    const dto = await http.get<ProductListDto>(
-      path,
-      { q, sortBy, order: sortBy ? order : undefined, limit, skip: (page - 1) * limit },
-      signal,
-    )
-    const result = mapProductList(dto)
     const normalizedQuery = q?.trim().toLocaleLowerCase()
+
     const createdProducts = getCreatedProducts().filter((product) => {
       if (category && product.category !== category) return false
+
       if (
         normalizedQuery &&
         !`${product.title} ${product.description} ${product.category}`
@@ -45,27 +48,59 @@ export const productRepository = {
       ) {
         return false
       }
+
       return true
     })
 
-    // Keep newly created demo products visible on the first catalog page.
-    if (page !== 1 || createdProducts.length === 0) return result
-    const existingIds = new Set(result.items.map(({ id }) => id))
-    const newItems = createdProducts.filter(({ id }) => !existingIds.has(id))
-    const items = [...newItems, ...result.items].slice(0, limit)
     if (sortBy) {
       const direction = order === 'desc' ? -1 : 1
-      items.sort((left, right) => {
+
+      createdProducts.sort((left, right) => {
         const a = left[sortBy]
         const b = right[sortBy]
-        return (typeof a === 'string' ? a.localeCompare(String(b)) : a - Number(b)) * direction
+
+        const comparison =
+          typeof a === 'string'
+            ? a.localeCompare(String(b))
+            : Number(a) - Number(b)
+
+        return comparison * direction
       })
     }
+
+    const start = (page - 1) * limit
+
+    const localItems = createdProducts.slice(start, start + limit)
+
+    const serverLimit = limit - localItems.length
+    const serverSkip = Math.max(0, start - createdProducts.length)
+
+    const dto = await http.get<ProductListDto>(
+      path,
+      {
+        q,
+        sortBy,
+        order: sortBy ? order : undefined,
+        limit: Math.max(1, serverLimit),
+        skip: serverSkip,
+      },
+      signal,
+    )
+
+    const result = mapProductList(dto)
+
+    const existingIds = new Set(localItems.map(({ id }) => id))
+
+    const serverItems = result.items
+      .filter(({ id }) => !existingIds.has(id))
+      .slice(0, serverLimit)
+
     return {
-      items,
-      total: result.total + newItems.length,
+      items: [...localItems, ...serverItems],
+      total: result.total + createdProducts.length,
     }
   },
+
 
   async getById(id: number, signal?: AbortSignal): Promise<Product> {
     const created = getCreatedProducts().find((product) => product.id === id)
