@@ -8,12 +8,33 @@ import type {
 } from '../model/types'
 import type { ProductDto, ProductListDto } from './productDto'
 import { mapProduct, mapProductList } from './productMapper'
-import {
-  getCreatedProducts,
-  mapCreatedProduct,
-  nextCreatedProductId,
-  saveCreatedProduct,
-} from './productStorage'
+import { useCreatedProductsStore } from '../model/createdProductsStore'
+
+function mapCreatedProduct(id: number, input: CreateProductInput): Product {
+  return {
+    ...input,
+    id,
+    discountPercentage: 0,
+    rating: 0,
+    stock: 0,
+    thumbnail: '',
+    images: [],
+    reviews: [],
+  }
+}
+
+function nextCreatedProductId(): number {
+  const store = useCreatedProductsStore()
+  const usedIds = new Set(store.products.map(({ id }) => id))
+
+  let id = Date.now()
+
+  while (usedIds.has(id)) {
+    id += 1
+  }
+
+  return id
+}
 
 export const productRepository = {
   async getList(
@@ -37,7 +58,7 @@ export const productRepository = {
 
     const normalizedQuery = q?.trim().toLocaleLowerCase()
 
-    const createdProducts = getCreatedProducts().filter((product) => {
+    const createdProducts = useCreatedProductsStore().products.filter((product) => {
       if (category && product.category !== category) return false
 
       if (
@@ -103,18 +124,20 @@ export const productRepository = {
 
 
   async getById(id: number, signal?: AbortSignal): Promise<Product> {
-    const created = getCreatedProducts().find((product) => product.id === id)
+    const created = useCreatedProductsStore().findById(id)
     if (created) return created
     const dto = await http.get<ProductDto>(`/products/${id}`, undefined, signal)
     return mapProduct(dto)
   },
 
   async create(input: CreateProductInput): Promise<Product> {
-    // DummyJSON acknowledges this endpoint but does not persist the new item.
-    // Keep a local copy with a unique ID so it remains available in this app.
     await http.post<{ id: number }>('/products/add', input)
+
+    const store = useCreatedProductsStore()
     const product = mapCreatedProduct(nextCreatedProductId(), input)
-    saveCreatedProduct(product)
+
+    store.add(product)
+
     return product
   },
 }
