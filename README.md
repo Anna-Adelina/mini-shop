@@ -56,7 +56,7 @@ src/
 ## Server state і client state
 
 - **Server state** (товари, категорії) отримується через Repository (`entities/*/api`). HTTP-клієнт налаштований один раз у `shared/api`. Відповідь API проходить `DTO → mapper → модель`, типи DTO не виходять за межі `api/`. Стан запиту (`loading`, `error`, `data`) інкапсульований у composables: `useProducts`, `useProductDetails`, `useCategories`.
-- **Client state** живе в Pinia (setup stores) із persistence в `localStorage`: обране (лише `id`), кошик, тема.
+- **Client state** живе в Pinia (setup stores) із persistence в `localStorage`: обране (лише `id`), кошик, тема та локально створені товари.
 - **Стан каталогу** (пошук, категорія, сортування, сторінка) зберігається в `route.query`: посиланням можна поділитися, «Назад/Вперед» працюють.
 
 ## Реалізовані розширення
